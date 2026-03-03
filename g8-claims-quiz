@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grade 8 Claims Evaluation Quiz</title>
+<style>
+body{font-family:Arial;padding:20px;background:#f4f4f4}
+h1{text-align:center}
+.question{background:white;padding:15px;margin:10px 0;border-radius:8px}
+button{padding:10px 15px;font-size:16px}
+#leaderboard{margin-top:30px;background:white;padding:15px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<h1>Claims Evaluation Test</h1>
+
+<label>Select Name:</label>
+<select id="student"></select>
+
+<p id="score">Score: 0 / 10</p>
+
+<form id="quiz">
+
+<div class="question">
+1. Claim of Fact?
+<br>
+<input type="radio" name="q1" value="b">The Earth revolves around the Sun
+<br>
+<input type="radio" name="q1" value="a">Schools should have longer breaks
+</div>
+
+<div class="question">
+2. Claim of Policy?
+<br>
+<input type="radio" name="q2" value="b">Students must wear uniforms
+<br>
+<input type="radio" name="q2" value="a">Dogs are better than cats
+</div>
+
+<div class="question">
+3. Claim of Value?
+<br>
+<input type="radio" name="q3" value="b">Chocolate is more enjoyable than vanilla
+<br>
+<input type="radio" name="q3" value="a">The Philippines has 7,000 islands
+</div>
+
+<div class="question">
+4. Explicit claim?
+<br>
+<input type="radio" name="q4" value="b">Directly stated clearly
+<br>
+<input type="radio" name="q4" value="a">Implied only
+</div>
+
+<div class="question">
+5. Students should have free internet.
+<select name="q5">
+<option value="">Select</option>
+<option value="COP">COP</option>
+<option value="COF">COF</option>
+<option value="COV">COV</option>
+</select>
+</div>
+
+<div class="question">
+6. Math is more important than social studies.
+<select name="q6">
+<option value="">Select</option>
+<option value="COV">COV</option>
+<option value="COF">COF</option>
+<option value="COP">COP</option>
+</select>
+</div>
+
+<div class="question">
+7. Mount Everest is the highest mountain.
+<select name="q7">
+<option value="">Select</option>
+<option value="COF">COF</option>
+<option value="COP">COP</option>
+<option value="COV">COV</option>
+</select>
+</div>
+
+<div class="question">
+8. Students lack internet access.
+<select name="q8">
+<option value="">Select</option>
+<option value="COF">COF</option>
+<option value="COP">COP</option>
+<option value="COV">COV</option>
+</select>
+</div>
+
+<div class="question">
+9. Schools must provide internet.
+<select name="q9">
+<option value="">Select</option>
+<option value="COP">COP</option>
+<option value="COF">COF</option>
+<option value="COV">COV</option>
+</select>
+</div>
+
+<div class="question">
+10. Watching TV is less beneficial than reading.
+<select name="q10">
+<option value="">Select</option>
+<option value="COV">COV</option>
+<option value="COF">COF</option>
+<option value="COP">COP</option>
+</select>
+</div>
+
+<br>
+<button type="button" onclick="grade()">Submit</button>
+
+</form>
+
+<div id="leaderboard">
+<h2>Leaderboard</h2>
+<div id="board"></div>
+</div>
+
+<script>
+const students=["ADDA","Student 1","Student 2","Student 3"];
+const select=document.getElementById("student");
+students.forEach(s=>{
+let o=document.createElement("option");
+o.value=s;o.text=s;select.add(o);
+});
+
+const answers={
+q1:"b",q2:"b",q3:"b",q4:"b",
+q5:"COP",q6:"COV",q7:"COF",
+q8:"COF",q9:"COP",q10:"COV"
+};
+
+function grade(){
+let score=0;
+for(let key in answers){
+let el=document.querySelector(`[name=${key}]:checked`)||
+document.querySelector(`[name=${key}]`);
+if(el && el.value===answers[key]) score++;
+}
+document.getElementById("score").innerText="Score: "+score+" / 10";
+
+let name=select.value;
+localStorage.setItem(name,score);
+updateBoard();
+}
+
+function updateBoard(){
+let output="";
+students.forEach(s=>{
+let sc=localStorage.getItem(s)||0;
+output+=s+" - "+sc+"<br>";
+});
+document.getElementById("board").innerHTML=output;
+}
+updateBoard();
+</script>
+
+</body>
+</html>
